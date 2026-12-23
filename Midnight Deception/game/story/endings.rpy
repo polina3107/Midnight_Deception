@@ -32,21 +32,21 @@ label ending_ann:
     scene daniel_office
     with fade
 
-    show ann disgust
+    show ann disgust 2 at ann_size, center
 
-    player 'Енн.'
+    mc 'Енн.'
 
     ann 'Ти справді думаєш, що це була я?'
 
-    player 'Твій амулет був у кабінеті Даніеля.'
+    mc 'Твій амулет був у кабінеті Даніеля.'
 
-    player 'Там же залишився шарф.'
+    mc 'Там же залишився шарф.'
 
-    player 'А Віктор бачив дивну тінь, схожу на тебе.'
+    mc 'А Віктор бачив дивну тінь, схожу на тебе.'
 
-    ann angry 'І це все?'
+    ann angry 2 'І це все?'
 
-    player 'Цього достатньо.'
+    mc 'Цього достатньо.'
 
     ann 'Тоді, мабуть, ти вже вирішила все за мене.'
 
@@ -65,23 +65,23 @@ label ending_sophie:
     scene kitchen
     with fade
 
-    show sophie normal
+    show sophie sad at sophie_size, center
 
-    player 'Софі.'
+    mc 'Софі.'
 
     sophie scared 'Я не хотіла його смерті.'
 
-    player 'Тоді поясни лист.'
+    mc 'Тоді поясни лист.'
 
     sophie '...'
 
-    player 'Холодний чайник теж не дуже допомагає твоїй історії.'
+    mc 'Холодний чайник теж не дуже допомагає твоїй історії.'
 
-    player 'А твої власні слова про Даніеля лише підтвердили решту.'
+    mc 'А твої власні слова про Даніеля лише підтвердили решту.'
 
-    sophie 'Ти все одно вже вирішила.'
+    sophie angry 'Ти все одно вже вирішила.'
 
-    player 'Можливо.'
+    mc 'Можливо.'
 
     play music ending
 
@@ -98,21 +98,21 @@ label ending_victor:
     scene balcony
     with fade
 
-    show victor scared
+    show victor scared at victor_size, center
 
-    player 'Віктор.'
+    mc 'Віктор.'
 
     victor disgust 'Ти нічого не довела.'
 
-    player 'Ти схопився за ніж, коли я запитала про Даніеля.'
+    mc 'Ти схопився за ніж, коли я запитала про Даніеля.'
 
-    player 'На балконі залишилася кров.'
+    mc 'На балконі залишилася кров.'
 
-    player 'А Софі підтвердила, що у вас були свої причини для конфлікту.'
+    mc 'А Софі підтвердила, що у вас були свої причини для конфлікту.'
 
-    victor 'Це не означає, що я його вбив.'
+    victor normal 'Це не означає, що я його вбив.'
 
-    player 'Але виглядає переконливо.'
+    mc 'Але виглядає переконливо.'
 
     play music ending
 
@@ -124,7 +124,11 @@ label ending_victor:
 #endregion 
 
 label end(location):
-    scene expression location
+    scene black with fade
+
+    pause 1.0
+
+    scene expression location with fade
 
     nar 'Усі занадто швидко погодились що це і є вбивця.'
 
@@ -145,7 +149,7 @@ label end(location):
 
     pause 3.0
 
-    $ MainMenu(confirm=False)()
+    $ renpy.full_restart(transition=Dissolve(1.5))
 
 
 label ending_miles:
@@ -153,21 +157,21 @@ label ending_miles:
     scene living_room
     with fade
 
-    show miles angry
-
-    player 'Майлз.'
+    show miles angry at victor_size, center
+ 
+    mc 'Майлз.'
 
     miles 'Ти серйозно?'
 
-    player 'Твоя річ.'
+    mc 'Твоя річ.'
 
-    player 'Твої слова.'
+    mc 'Твої слова.'
 
-    player 'Ти весь вечір був занадто спокійним.'
+    mc 'Ти весь вечір був занадто спокійним.'
 
     miles 'Це не докази.'
 
-    player 'Але їх достатньо.'
+    mc 'Але їх достатньо.'
 
     miles 'Для кого?'
 
@@ -198,20 +202,20 @@ label ending_miles:
 
     pause 3.0
 
-    return
+    $ renpy.full_restart(transition=Dissolve(1.5))
 
 label ending_mc:
 
     scene living_room
     with fade
 
-    show miles angry
+    show miles normal at victor_size, center
 
-    player 'Майлз.'
+    mc 'Майлз.'
 
     miles 'Справді?'
 
-    player 'Усе вказує на нього. Його слова, його поведінка, знайдені докази...'
+    mc 'Усе вказує на нього. Його слова, його поведінка, знайдені докази...'
 
     miles 'Ні.'
 
@@ -227,7 +231,7 @@ label ending_mc:
 
     'Він дивиться на інших.'
 
-    miles 'Подумайте самі. Вона знала, куди йти.'
+    miles disgust 'Подумайте самі. Вона знала, куди йти.'
 
     miles 'Знала, що шукати.'
 
@@ -264,4 +268,4 @@ label ending_mc:
 
     pause 3.0
 
-    return
+    $ renpy.full_restart(transition=Dissolve(1.5))

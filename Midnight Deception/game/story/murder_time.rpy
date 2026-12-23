@@ -16,7 +16,7 @@ label murder_time:
 
     Невже йому не страшно?
 
-    Невже у нього дійсно такі гарні стосунки зі всіма і він ладен віддати усім хоча б щось.
+    Невже у нього дійсно такі гарні стосунки зі всіма і він ладен віддати усім хоча б щось?
 
     Це якось дуже щедро.
 
@@ -72,6 +72,12 @@ label escape_minigame:
     $ can_skip = False
     $ _skipping = False
 
+    call screen hint_card(
+        "Втеча",
+        "Двері зачинені. Щоб вибратися з маєтку, поки ніхто не помітив, швидко натискай літери, які з'являються на екрані.\n\n{color=#ff9999}Три помилки, і втеча зірветься.{/color}",
+        _("Почати")
+    )
+
     play music "audio/mg_escape_music.mp3"
 
     $ escape_active = True
@@ -82,8 +88,6 @@ label escape_minigame:
     $ escape_flash = 0
     $ escape_feedback = ""
     $ escape_mistakes = 0
-
-    call screen escape_intro
 
     show screen escape_game
     show screen escape_input
@@ -96,8 +100,6 @@ label escape_minigame:
 
         if result == True:
 
-            play sound "audio/hit.wav"
-
             $ escape_hits += 1
             $ escape_feedback = "ДОБРЕ"
             $ escape_flash += 1
@@ -107,36 +109,7 @@ label escape_minigame:
                 $ escape_active = False
                 hide screen escape_game
                 hide screen escape_input
-                jump escape_win
 
-        elif result == False:
-
-            play sound "audio/error.wav"
-
-            $ escape_feedback = "НЕ ТУДИ"
-            $ escape_flash += 1
-
-            $ escape_mistakes += 1
-
-            if escape_mistakes >= escape_max_mistakes:
-
-                $ escape_active = False
-
-                hide screen escape_game
-                hide screen escape_input
-
-                jump go_to_office
-
-        elif result == "next":
-            pass
-
-        elif result == "timeout":
-
-            $ escape_active = False
-            hide screen escape_game
-            hide screen escape_input
-
-            if escape_hits >= escape_target:
                 'Чи я дійсно хочу втекти?'
 
                 'Чи не виглядатиму я ще дивніше, якщо просто зараз втечу?'
@@ -155,18 +128,40 @@ label escape_minigame:
                         '''
 
                         jump go_to_office
-            else:
-                '''
-                Чорт...
 
-                Не відчиняється.
+        elif result == False:
 
-                Краще мені швидше піти до всіх, поки мене не побачили.
-                '''
-                
-                jump go_to_office
+            $ escape_feedback = "НЕ ТУДИ"
+            $ escape_flash += 1
+
+            $ escape_mistakes += 1
+
+            if escape_mistakes >= escape_max_mistakes:
+                jump escape_fail
+
+        elif result == "next":
+            pass
+
+        elif result == "timeout":
+            jump escape_fail
 #endregion 
 
+label escape_fail:
+
+    $ escape_active = False
+    hide screen escape_game
+    hide screen escape_input
+
+    '''
+    Чорт...
+
+    Не відчиняється.
+
+    Краще мені швидше піти до всіх, поки мене не побачили.
+    '''
+
+    jump go_to_office
+    
 #region ending 1
 label escape_win:
     stop music fadeout 1
@@ -187,6 +182,11 @@ label escape_win:
     Я справді це зробила.
     '''
 
+    scene black
+    with fade
+
+    pause 1.0
+
     scene police with fade
 
     play music ending
@@ -206,14 +206,14 @@ label escape_win:
 
     pause 3.0
 
-    return
+    $ renpy.full_restart(transition=Dissolve(1.5))
 #endregion 
 
 #region jump go_to_office
 label go_to_office:
-
-    $ can_skip = True
-    $ _skipping = True
+    
+    stop music fadeout 1
+    play music detective
 
     scene daniel_office_body with fade
 
@@ -221,43 +221,44 @@ label go_to_office:
 
     'Він мертвий.'
 
-    show sophie scared at left3
-    show ann shocked at right3
-    show victor scared at left4
-    show miles scared at right4
+    show sophie scared at left3, sophie_size 
+    show ann shocked at right3, ann_size
+    show victor scared at left4, victor_size
+    show miles scared at right4, victor_size
+    with vpunch
 
     sophie 'Я не знаю, що сталося!'
 
     sophie 'Я просто почула звук і прийшла сюди.'
 
-    miles 'А потім виявила його першою?'
+    miles angry 'А потім виявила його першою?'
 
     sophie 'Я вже сказала, що не знаю!'
 
     ann disgust 'Досить.'
 
-    ann 'Зараз ми лише допомагаємо тому, хто це зробив.'
+    ann angry 'Зараз ми лише допомагаємо тому, хто це зробив.'
 
     victor 'Треба заспокоїтися.'
 
     if ch_phlegmatic > ch_choleric:
         $ renpy.notify('Шлях Флегматика')
         
-        player 'Ніхто зараз не знає, що сталося.'
+        mc 'Ніхто зараз не знає, що сталося.'
 
-        player 'Якщо почнемо звинувачувати одне одного, тільки втратимо час.'
+        mc 'Якщо почнемо звинувачувати одне одного, тільки втратимо час.'
 
-        sophie 'Дякую.'
+        sophie sad str 'Дякую.'
 
-        victor 'Нарешті хтось говорить розумно.'
+        victor normal 'Нарешті хтось говорить розумно.'
 
-        ann 'Спокій теж багато про що говорить.'
+        ann disgust 'Спокій теж багато про що говорить.'
 
-        miles 'Чудово. Тоді просто посидимо й чекатимемо, поки вбивця сам зізнається?'
+        miles angry 'Чудово. Тоді просто посидимо й чекатимемо, поки вбивця сам зізнається?'
 
-        player 'Ні.'
+        mc 'Ні.'
 
-        player 'Але спочатку треба зрозуміти, що ми взагалі знаємо.'
+        mc 'Але спочатку треба зрозуміти, що ми взагалі знаємо.'
 
     if ch_choleric > ch_phlegmatic:
         $ renpy.notify('Шлях Холерика')
@@ -266,114 +267,112 @@ label go_to_office:
 
         #region to know extra info
 
-        player 'Досить.'
+        mc 'Досить.'
 
-        player 'Один із вас убив Даніеля.'
+        mc 'Один із вас убив Даніеля.'
 
-        sophie 'Що?!'
+        sophie scared 'Що?!'
 
-        victor 'Не варто зараз…'
+        victor normal 'Не варто зараз…'
 
-        player 'Саме зараз і варто.'
+        mc 'Саме зараз і варто.'
 
-        player 'Поки всі пам\'ятають, що робили до крику.'
+        mc 'Поки всі пам\'ятають, що робили до крику.'
 
         miles 'А ти вже вирішила, що хтось із нас винен?'
 
-        player 'А хіба це не очевидно?'
+        mc 'А хіба це не очевидно?'
 
-        ann 'Обережніше.'
+        ann disgust 'Обережніше.'
 
         ann 'Зараз ти сама виглядаєш не менш підозріло.'
 
-        player 'Мені байдуже.'
+        mc 'Мені байдуже.'
 
-        player 'Я хочу почути, де був кожен.'
+        mc 'Я хочу почути, де був кожен.'
 
-        player 'По черзі.'
+        mc 'По черзі.'
 
-        player 'Де кожен із вас був перед криком?'
+        mc 'Де кожен із вас був перед криком?'
 
-        sophie 'Я була на кухні.'
+        sophie sad 'Я була на кухні.'
 
         sophie 'Готувала чай. Хотіла трохи заспокоїтися після вечері.'
 
-        player 'Ти була сама?'
+        mc 'Ти була сама?'
 
-        sophie 'Так.'
+        sophie sad str 'Так.'
 
-        player 'І що почула?'
+        mc 'І що почула?'
 
         sophie 'Спочатку якийсь звук.'
 
-        sophie 'А потім пішла до кабінету.'
+        sophie sad 'А потім пішла до кабінету.'
 
-        ann 'Я спочатку заходила до Даніеля...'
+        ann normal 'Я спочатку заходила до Даніеля...'
 
         ann 'Ми випили і все.'
 
         ann 'Після цього я пішла до своєї гостьової кімнати.'
 
-        player 'Що ти там робила?'
+        mc 'Що ти там робила?'
 
         ann 'Читала.'
 
-        player 'Просто читала?'
+        mc 'Просто читала?'
 
-        ann 'А ти очікувала знайти мене там із ножем?'
+        ann disgust 'А ти очікувала знайти мене там із ножем?'
 
-        player 'Я просто питаю.'
+        mc 'Я просто питаю.'
         
-        ann 'Тоді відповідь - так. Я була сама.'
+        ann normal 'Тоді відповідь - так. Я була сама.'
 
-        victor 'Я був на балконі.'
+        victor disgust 'Я був на балконі.'
 
-        player 'Ти щось чув?'
+        mc 'Ти щось чув?'
 
         victor 'Крик.'
 
-        victor 'І ще бачив тінь.'
+        victor normal 'І ще бачив тінь.'
 
-        player 'Чию?'
+        mc 'Чию?'
 
         victor 'Не знаю.'
 
         victor 'Вона пройшла в бік кабінету.'
 
-        player 'Ти впевнений?'
+        mc 'Ти впевнений?'
 
         victor 'Ні.'
 
         victor 'Саме тому й кажу, що це була лише тінь.'
 
-        player 'А ти?'
+        mc 'А ти?'
 
         miles 'У вітальні.'
 
-        player 'Сам?'
+        mc 'Сам?'
 
         miles 'Так.'
 
-        player 'І більше нічого?'
+        mc 'І більше нічого?'
 
         miles 'Ні.'
 
-        player 'Звучить дуже зручно.'
+        mc 'Звучить дуже зручно.'
 
         miles 'А твоя історія звучить краще?'
 
-        player 'Перед криком я була у своїй гостьовій кімнаті.'
+        mc 'Перед криком я була у своїй гостьовій кімнаті.'
 
         ann 'Цікаво.'
         #endregion
-        $ can_skip = True
-        $ _skipping = True
 
-    victor 'Усі щось приховують. Це ще не означає, що хтось із нас убив Даніеля.'
+    victor disgust 'Усі щось приховують. Це ще не означає, що хтось із нас убив Даніеля.'
 
-    player 'Усі щось приховують.'
+    mc 'Усі щось приховують.'
 
-    player 'Але хтось із них поводиться дивніше за інших...'
+    'Але хтось із них поводиться дивніше за інших...'
 
     jump investigation
 #endregion  
@@ -416,43 +415,6 @@ init python:
 
         return key
 
-screen escape_intro():
-    modal True
-
-    timer 5.0 action Return()
-
-    frame:
-
-        xalign 0.5
-        yalign 0.5
-
-        background "#000000cc"
-
-        padding (50, 40)
-
-        vbox:
-
-            spacing 25
-
-            text "Escape":
-                size 50
-                color "#fff"
-                xalign 0.5
-
-            text "Press the correct keys in time to escape the mansion before someone notices you.":
-                size 28
-                color "#ddd"
-
-                text_align 0.5
-                xalign 0.5
-
-            text "The sequence will begin shortly...":
-                size 24
-                color "#999"
-
-                xalign 0.5
-
-
 screen escape_game():
 
     if escape_active:
@@ -469,20 +431,21 @@ screen escape_game():
                 outlines [(4, "#000000")]
 
             frame:
-                xpos 30
-                ypos 30
+                xalign 0.5
+                yalign 1.0
+                yoffset -90
                 background "#00000088"
-                padding (15, 10)
+                padding (30, 12)
 
-                vbox:
-                    spacing 8
+                hbox:
+                    spacing 60
 
-                    text "Time: [escape_time_left:.1f]":
-                        size 35
+                    text "Час: [escape_time_left:.1f]":
+                        size 32
                         color "#fff"
 
-                    text "Mistakes: [escape_mistakes]/[escape_max_mistakes]":
-                        size 28
+                    text "Помилки: [escape_mistakes]/[escape_max_mistakes]":
+                        size 32
                         color "#ff9999"
 
             if escape_flash > 0:

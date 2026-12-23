@@ -18,12 +18,12 @@ default investigation_evidence_data = {
     },
 
     "victor-words-enn": {
-        "text": "Енн згадала, що Віктор бачив дивну фігуру біля будинку.",
+        "text": "Тінь, яку бачив Віктор.",
         "image": None
     },
 
     "letter": {
-        "text": "Лист Софі",
+        "text": "Лист",
         "image": "images/investigation/board/letter.png"
     },
 
@@ -33,7 +33,7 @@ default investigation_evidence_data = {
     },
 
     "sophie-words-sophie": {
-        "text": "Софі розповіла про події того вечора.",
+        "text": "Софі кохала Даніеля.",
         "image": None
     },
 
@@ -48,7 +48,7 @@ default investigation_evidence_data = {
     },
 
     "sophie-words-victor": {
-        "text": "Віктор розповів свою версію подій.",
+        "text": "Софі дещо сказала про Віктора.",
         "image": None
     },
 
@@ -58,7 +58,7 @@ default investigation_evidence_data = {
     },
 
     "miles-words": {
-        "text": "Майлз розповів свою версію подій.",
+        "text": "Майлз обвинувачує мене.",
         "image": None
     }
 }
@@ -72,6 +72,8 @@ default ann_evidence = []
 default sophie_evidence = []
 default victor_evidence = []
 default miles_evidence = []
+
+define fast_fade = Fade(0.2, 0.0, 0.2, color="#000")
 
 init python: 
     g = Gallery()
@@ -101,3 +103,5 @@ init python:
     g.button("ending6")
     g.condition("persistent.ending6")
     g.image("images/bg/guest_room.png")
+
+    g.locked_button = Transform("images/bg/gallery/locked.png", size=(400, 225))

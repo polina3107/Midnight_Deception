@@ -4,7 +4,6 @@
 
 init offset = -1
 
-
 ################################################################################
 ## Styles
 ################################################################################
@@ -56,14 +55,16 @@ style scrollbar:
     thumb Frame("gui/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
 
 style vscrollbar:
-    xsize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    xsize 14
+    base_bar Solid("#1b2a47")
+    thumb Solid("#8ab4f8")
 
 style slider:
-    ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    ysize 24
+    left_bar Solid("#8ab4f8")
+    right_bar Solid("#1b2a47")
+    hover_left_bar Solid("#a9c8fb")
+    thumb Solid("#ffffff", xysize=(10, 24))
 
 style vslider:
     xsize gui.slider_size
@@ -84,7 +85,7 @@ style frame:
 
 ## Say screen ##################################################################
 ##
-## The say screen is used to display dialogue to the player. It takes two
+## The say screen is used to display dialogue to the mc. It takes two
 ## parameters, who and what, which are the name of the speaking character and
 ## the text to be displayed, respectively. (The who parameter can be None if no
 ## name is given.)
@@ -218,9 +219,8 @@ style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    ypos 405
-    yanchor 0.5
-
+    yalign 0.6
+    yoffset 60
     spacing gui.choice_spacing
 
 style choice_button is default:
@@ -246,16 +246,16 @@ screen quick_menu():
             style_prefix "quick"
             style "quick_menu"
 
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip"):
+            textbutton _("Історія") action ShowMenu('history')
+            textbutton _("Пропуск"):
                 action If(can_skip, Skip(), NullAction())
                 sensitive can_skip
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Settings") action ShowMenu('preferences')
+            textbutton _("Зберегти") action ShowMenu('save')
+            textbutton _("Налаштування") action ShowMenu('preferences')
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
-## the player has not explicitly hidden the interface.
+## the mc has not explicitly hidden the interface.
 init python:
     config.overlay_screens.append("quick_menu")
 
@@ -274,114 +274,7 @@ style quick_button:
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
-    size 35
-
-
-################################################################################
-## Main and Game Menu Screens
-################################################################################
-
-## Navigation screen ###########################################################
-##
-## This screen is included in the main and game menus, and provides navigation
-## to other menus, and to start the game.
-
-screen navigation():
-
-    vbox:
-        style_prefix "navigation"
-
-        xpos gui.navigation_xpos
-        yalign 0.5
-
-        spacing gui.navigation_spacing
-
-        if main_menu:
-
-            textbutton _("Start") action Start()
-
-        else:
-
-            textbutton _("History") action ShowMenu("history")
-
-            textbutton _("Save") action ShowMenu("save")
-
-        textbutton _("Load") action ShowMenu("load")
-
-        textbutton _("Settings") action ShowMenu("preferences")
-
-        textbutton _("Gallery") action ShowMenu("gallery")
-
-        if _in_replay:
-
-            textbutton _("End Replay") action EndReplay(confirm=True)
-
-        elif not main_menu:
-
-            textbutton _("Main Menu") action MainMenu()
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
-
-
-style navigation_button is gui_button
-style navigation_button_text is gui_button_text
-
-style navigation_button:
-    size_group "navigation"
-    properties gui.button_properties("navigation_button")
-
-style navigation_button_text:
-    properties gui.text_properties("navigation_button")
-
-
-## Main Menu screen ############################################################
-##
-## Used to display the main menu when Ren'Py starts.
-##
-## https://www.renpy.org/doc/html/screen_special.html#main-menu
-
-screen main_menu():
-
-    tag menu
-
-    imagemap:
-        ground "gui/main_menu.png"
-        idle "gui/menu_normal.png"
-        hover "gui/menu_hover.png"
-
-        hotspot(1570, 458, 170, 79) action Start()
-        hotspot(1570, 558, 160, 79) action ShowMenu("load")
-        hotspot(1570, 658, 266, 79) action ShowMenu("preferences")
-        hotspot(1570, 758, 230, 79) action ShowMenu("gallery")
-        hotspot(1570, 858, 147, 79) action ShowMenu("help")
-        hotspot(1570, 958, 156, 79) action Quit (confirm=True)
-
-screen gallery():
-    tag menu
-    add "gui/game_menu.png"
-
-    grid 3 2:
-        xfill True
-        yfill True
-
-        add g.make_button("ending1", "police-small", xalign=0.5, yalign=0.5, hover_border="images/bg/gallery/hover.png")
-        add g.make_button("ending2", "daniel_office-small", xalign=0.5, yalign=0.5, hover_border="images/bg/gallery/hover.png")
-        add g.make_button("ending3", "kitchen-small", xalign=0.5, yalign=0.5, hover_border="images/bg/gallery/hover.png")
-        add g.make_button("ending4", "balcony-small", xalign=0.5, yalign=0.5, hover_border="images/bg/gallery/hover.png")
-        add g.make_button("ending5", "living_room-small", xalign=0.5, yalign=0.5, hover_border="images/bg/gallery/hover.png")
-        add g.make_button("ending6", "guest_room-small", xalign=0.5, yalign=0.5, hover_border="images/bg/gallery/hover.png")
-
-    textbutton "Back":
-        text_size 100
-        text_outlines [(5, "#000")]
-
-        action Return()
-
-        xalign 0.5
-        yalign 0.95
+    size 25
 
 
 style main_menu_frame is empty
@@ -479,7 +372,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("Return"):
+    textbutton _("Назад"):
         style "return_button"
 
         action Return()
@@ -556,20 +449,20 @@ screen about():
     ## This use statement includes the game_menu screen inside this one. The
     ## vbox child is then included inside the viewport inside the game_menu
     ## screen.
-    use game_menu(_("About"), scroll="viewport"):
+    use game_menu(_("Про гру"), scroll="viewport"):
 
         style_prefix "about"
 
         vbox:
 
             label "[config.name!t]"
-            text _("Version [config.version!t]\n")
+            text _("Версія [config.version!t]\n")
 
             ## gui.about is usually set in options.rpy.
             if gui.about:
                 text "[gui.about!t]\n"
 
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+            text _("Створено на {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
 style about_label is gui_label
@@ -582,7 +475,7 @@ style about_label_text:
 
 ## Load and Save screens #######################################################
 ##
-## These screens are responsible for letting the player save the game and load
+## These screens are responsible for letting the mc save the game and load
 ## it again. Since they share nearly everything in common, both are implemented
 ## in terms of a third screen, file_slots.
 ##
@@ -593,19 +486,19 @@ screen save():
 
     tag menu
 
-    use file_slots(_("Save"))
+    use file_slots(_("Зберегти"))
 
 
 screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots(_("Завантажити"))
 
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
+    default page_name_value = FilePageNameInputValue(pattern=_("Сторінка {}"), auto=_("Автозбереження"), quick=_("Швидке збереження"))
 
     use game_menu(title):
 
@@ -647,7 +540,7 @@ screen file_slots(title):
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
+                        text FileTime(slot, format=_("{#file_time}%d.%m.%Y, %H:%M"), empty=_("порожній слот")):
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -671,10 +564,10 @@ screen file_slots(title):
                     key "save_page_prev" action FilePagePrevious()
 
                     if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
+                        textbutton _("{#auto_page}А") action FilePage("auto")
 
                     if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
+                        textbutton _("{#quick_page}Ш") action FilePage("quick")
 
                     ## range(1, 10) gives the numbers from 1 to 9.
                     for page in range(1, 10):
@@ -685,11 +578,11 @@ screen file_slots(title):
 
                 if config.has_sync:
                     if CurrentScreenName() == "save":
-                        textbutton _("Upload Sync"):
+                        textbutton _("Вивантажити синхронізацію"):
                             action UploadSync()
                             xalign 0.5
                     else:
-                        textbutton _("Download Sync"):
+                        textbutton _("Завантажити синхронізацію"):
                             action DownloadSync()
                             xalign 0.5
 
@@ -729,7 +622,7 @@ style slot_button_text:
 
 ## Preferences screen ##########################################################
 ##
-## The preferences screen allows the player to configure the game to better suit
+## The preferences screen allows the mc to configure the game to better suit
 ## themselves.
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
@@ -738,81 +631,63 @@ screen preferences():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("Налаштування"), scroll="viewport"):
 
-        vbox:
+        hbox:
+            spacing 120
+            xoffset 60
+            yoffset 100
 
-            hbox:
-                box_wrap True
+            ## Ліва колонка: екран і швидкість тексту
+            vbox:
+                xsize 520
+                spacing 60
 
                 if renpy.variant("pc") or renpy.variant("web"):
 
                     vbox:
                         style_prefix "radio"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                        xsize 520
+                        label _("Екран")
+                        textbutton _("У вікні") action Preference("display", "window")
+                        textbutton _("На весь екран") action Preference("display", "fullscreen")
 
                 vbox:
-                    style_prefix "check"
-                    label _("Skip")
-                    textbutton _("Unseen Text") action Preference("skip", "toggle")
-                    textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
-
-                ## Additional vboxes of type "radio_pref" or "check_pref" can be
-                ## added here, to add additional creator-defined preferences.
-
-            null height (4 * gui.pref_spacing)
-
-            hbox:
-                style_prefix "slider"
-                box_wrap True
-
-                vbox:
-
-                    label _("Text Speed")
-
+                    style_prefix "slider"
+                    xsize 520
+                    spacing 12
+                    label _("Швидкість тексту")
                     bar value Preference("text speed")
 
-                    label _("Auto-Forward Time")
+            ## Права колонка: звук
+            vbox:
+                style_prefix "slider"
+                xsize 620
+                spacing 12
 
-                    bar value Preference("auto-forward time")
+                if config.has_music:
+                    label _("Гучність музики")
+                    bar value Preference("music volume")
 
-                vbox:
+                if config.has_sound:
+                    label _("Гучність звуків")
+                    hbox:
+                        bar value Preference("sound volume")
+                        if config.sample_sound:
+                            textbutton _("Тест") action Play("sound", config.sample_sound)
 
-                    if config.has_music:
-                        label _("Music Volume")
+                if config.has_voice:
+                    label _("Гучність голосу")
+                    hbox:
+                        bar value Preference("voice volume")
+                        if config.sample_voice:
+                            textbutton _("Тест") action Play("voice", config.sample_voice)
 
-                        hbox:
-                            bar value Preference("music volume")
-
-                    if config.has_sound:
-
-                        label _("Sound Volume")
-
-                        hbox:
-                            bar value Preference("sound volume")
-
-                            if config.sample_sound:
-                                textbutton _("Test") action Play("sound", config.sample_sound)
-
-
-                    if config.has_voice:
-                        label _("Voice Volume")
-
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Test") action Play("voice", config.sample_voice)
-
-                    if config.has_music or config.has_sound or config.has_voice:
-                        null height gui.pref_spacing
-
-                        textbutton _("Mute All"):
-                            action Preference("all mute", "toggle")
-                            style "mute_all_button"
+                if config.has_music or config.has_sound or config.has_voice:
+                    null height 20
+                    textbutton _("Вимкнути все"):
+                        action Preference("all mute", "toggle")
+                        style "mute_all_button"
 
 
 style pref_label is gui_label
@@ -872,7 +747,7 @@ style check_button_text:
     properties gui.text_properties("check_button")
 
 style slider_slider:
-    xsize 525
+    xsize 560
 
 style slider_button:
     properties gui.button_properties("slider_button")
@@ -888,7 +763,7 @@ style slider_vbox:
 
 ## History screen ##############################################################
 ##
-## This is a screen that displays the dialogue history to the player. While
+## This is a screen that displays the dialogue history to the mc. While
 ## there isn't anything special about this screen, it does have to access the
 ## dialogue history stored in _history_list.
 ##
@@ -901,7 +776,7 @@ screen history():
     ## Avoid predicting this screen, as it can be very large.
     predict False
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
+    use game_menu(_("Історія"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
 
         style_prefix "history"
 
@@ -929,7 +804,7 @@ screen history():
                     substitute False
 
         if not _history_list:
-            label _("The dialogue history is empty.")
+            label _("Історія діалогів порожня.")
 
 
 ## This determines what tags are allowed to be displayed on the history screen.
@@ -988,7 +863,7 @@ screen help():
 
     default device = "keyboard"
 
-    use game_menu(_("Help"), scroll="viewport"):
+    use game_menu(_("Допомога"), scroll="viewport"):
 
         style_prefix "help"
 
@@ -997,121 +872,87 @@ screen help():
 
             hbox:
 
-                textbutton _("Keyboard") action SetScreenVariable("device", "keyboard")
-                textbutton _("Mouse") action SetScreenVariable("device", "mouse")
-
-                if GamepadExists():
-                    textbutton _("Gamepad") action SetScreenVariable("device", "gamepad")
+                textbutton _("Клавіатура") action SetScreenVariable("device", "keyboard")
+                textbutton _("Миша") action SetScreenVariable("device", "mouse")
 
             if device == "keyboard":
                 use keyboard_help
             elif device == "mouse":
                 use mouse_help
-            elif device == "gamepad":
-                use gamepad_help
 
 
 screen keyboard_help():
 
     hbox:
         label _("Enter")
-        text _("Advances dialogue and activates the interface.")
+        text _("Далі по діалогу та вибір пунктів інтерфейсу.")
 
     hbox:
-        label _("Space")
-        text _("Advances dialogue without selecting choices.")
+        label _("Пробіл")
+        text _("Далі по діалогу без вибору варіантів.")
 
     hbox:
-        label _("Arrow Keys")
-        text _("Navigate the interface.")
+        label _("Стрілки")
+        text _("Навігація по інтерфейсу.")
 
     hbox:
-        label _("Escape")
-        text _("Accesses the game menu.")
+        label _("Esc")
+        text _("Відкрити меню гри.")
 
     hbox:
         label _("Ctrl")
-        text _("Skips dialogue while held down.")
+        text _("Пропуск діалогу, поки клавішу утримують.")
 
     hbox:
         label _("Tab")
-        text _("Toggles dialogue skipping.")
+        text _("Увімкнути або вимкнути пропуск діалогу.")
 
     hbox:
         label _("Page Up")
-        text _("Rolls back to earlier dialogue.")
+        text _("Повернутися до попередніх реплік.")
 
     hbox:
         label _("Page Down")
-        text _("Rolls forward to later dialogue.")
+        text _("Перейти до наступних реплік.")
 
     hbox:
         label "H"
-        text _("Hides the user interface.")
+        text _("Сховати інтерфейс.")
 
     hbox:
         label "S"
-        text _("Takes a screenshot.")
+        text _("Зробити скріншот.")
 
     hbox:
         label "V"
-        text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
+        text _("Увімкнути або вимкнути {a=https://www.renpy.org/l/voicing}озвучування інтерфейсу{/a}.")
 
     hbox:
         label "Shift+A"
-        text _("Opens the accessibility menu.")
+        text _("Відкрити меню доступності.")
 
 
 screen mouse_help():
 
     hbox:
-        label _("Left Click")
-        text _("Advances dialogue and activates the interface.")
+        label _("Ліва кнопка")
+        text _("Далі по діалогу та вибір пунктів інтерфейсу.")
 
     hbox:
-        label _("Middle Click")
-        text _("Hides the user interface.")
+        label _("Середня кнопка")
+        text _("Сховати інтерфейс.")
 
     hbox:
-        label _("Right Click")
-        text _("Accesses the game menu.")
+        label _("Права кнопка")
+        text _("Відкрити меню гри.")
 
     hbox:
-        label _("Mouse Wheel Up")
-        text _("Rolls back to earlier dialogue.")
+        label _("Колесо вгору")
+        text _("Повернутися до попередніх реплік.")
 
     hbox:
-        label _("Mouse Wheel Down")
-        text _("Rolls forward to later dialogue.")
-
-
-screen gamepad_help():
-
-    hbox:
-        label _("Right Trigger\nA/Bottom Button")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Left Trigger\nLeft Shoulder")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Right Shoulder")
-        text _("Rolls forward to later dialogue.")
-
-    hbox:
-        label _("D-Pad, Sticks")
-        text _("Navigate the interface.")
-
-    hbox:
-        label _("Start, Guide, B/Right Button")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Y/Top Button")
-        text _("Hides the user interface.")
-
-    textbutton _("Calibrate") action GamepadCalibrate()
+        label _("Колесо вниз")
+        text _("Перейти до наступних реплік.")
 
 
 style help_button is gui_button
@@ -1145,10 +986,35 @@ style help_label_text:
 
 ## Confirm screen ##############################################################
 ##
-## The confirm screen is called when Ren'Py wants to ask the player a yes or no
+## The confirm screen is called when Ren'Py wants to ask the mc a yes or no
 ## question.
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#confirm
+
+init python:
+    CONFIRM_UA = {
+        "Are you sure you want to quit?":
+            "Ви впевнені, що хочете вийти?",
+        "Are you sure you want to return to the main menu?\nThis will lose unsaved progress.":
+            "Повернутися до головного меню?\nНезбережений прогрес буде втрачено.",
+        "Are you sure you want to overwrite your save?":
+            "Перезаписати це збереження?",
+        "Loading will lose unsaved progress.\nAre you sure you want to do this?":
+            "Незбережений прогрес буде втрачено.\nВи впевнені, що хочете завантажити?",
+        "Are you sure you want to delete this save?":
+            "Видалити це збереження?",
+        "Are you sure you want to end the replay?":
+            "Завершити повтор?",
+        "Are you sure you want to begin skipping?":
+            "Почати пропуск діалогу?",
+        "Are you sure you want to skip to the next choice?":
+            "Пропустити до наступного вибору?",
+        "Are you sure you want to skip unseen dialogue to the next choice?":
+            "Пропустити непрочитаний текст до наступного вибору?",
+        "Are you sure you want to skip to the next unseen dialogue?":
+            "Пропустити до наступного непрочитаного діалогу?",
+    }
+
 
 screen confirm(message, yes_action, no_action):
 
@@ -1161,6 +1027,8 @@ screen confirm(message, yes_action, no_action):
 
     add "gui/overlay/confirm.png"
 
+    $ message_ua = CONFIRM_UA.get(message, message)
+
     frame:
 
         vbox:
@@ -1168,7 +1036,7 @@ screen confirm(message, yes_action, no_action):
             yalign .5
             spacing 45
 
-            label _(message):
+            label message_ua:
                 style "confirm_prompt"
                 xalign 0.5
 
@@ -1176,8 +1044,8 @@ screen confirm(message, yes_action, no_action):
                 xalign 0.5
                 spacing 150
 
-                textbutton _("Yes") action yes_action
-                textbutton _("No") action no_action
+                textbutton _("Так") action yes_action
+                textbutton _("Ні") action no_action
 
     ## Right-click and escape answer "no".
     key "game_menu" action no_action
@@ -1223,7 +1091,7 @@ screen skip_indicator():
         hbox:
             spacing 9
 
-            text _("Skipping")
+            text _("Пропуск")
 
             text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
             text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
@@ -1264,7 +1132,7 @@ style skip_triangle:
 
 ## Notify screen ###############################################################
 ##
-## The notify screen is used to show the player a message. (For example, when
+## The notify screen is used to show the mc a message. (For example, when
 ## the game is quicksaved or a screenshot has been taken.)
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#notify-screen
@@ -1418,208 +1286,9 @@ style nvl_button:
 style nvl_button_text:
     properties gui.text_properties("nvl_button")
 
+style button:
+    activate_sound "audio/button_press.mp3"
 
-## Bubble screen ###############################################################
-##
-## The bubble screen is used to display dialogue to the player when using speech
-## bubbles. The bubble screen takes the same parameters as the say screen, must
-## create a displayable with the id of "what", and can create displayables with
-## the "namebox", "who", and "window" ids.
-##
-## https://www.renpy.org/doc/html/bubble.html#bubble-screen
-
-screen bubble(who, what):
-    style_prefix "bubble"
-
-    window:
-        id "window"
-
-        if who is not None:
-
-            window:
-                id "namebox"
-                style "bubble_namebox"
-
-                text who:
-                    id "who"
-
-        text what:
-            id "what"
-
-        default ctc = None
-        showif ctc:
-            add ctc
-
-style bubble_window is empty
-style bubble_namebox is empty
-style bubble_who is default
-style bubble_what is default
-
-style bubble_window:
-    xpadding 30
-    top_padding 5
-    bottom_padding 5
-
-style bubble_namebox:
-    xalign 0.5
-
-style bubble_who:
-    xalign 0.5
-    textalign 0.5
-    color "#000"
-
-style bubble_what:
-    align (0.5, 0.5)
-    text_align 0.5
-    layout "subtitle"
-    color "#000"
-
-define bubble.frame = Frame("gui/bubble.png", 55, 55, 55, 95)
-define bubble.thoughtframe = Frame("gui/thoughtbubble.png", 55, 55, 55, 55)
-
-define bubble.properties = {
-    "bottom_left" : {
-        "window_background" : Transform(bubble.frame, xzoom=1, yzoom=1),
-        "window_bottom_padding" : 27,
-    },
-
-    "bottom_right" : {
-        "window_background" : Transform(bubble.frame, xzoom=-1, yzoom=1),
-        "window_bottom_padding" : 27,
-    },
-
-    "top_left" : {
-        "window_background" : Transform(bubble.frame, xzoom=1, yzoom=-1),
-        "window_top_padding" : 27,
-    },
-
-    "top_right" : {
-        "window_background" : Transform(bubble.frame, xzoom=-1, yzoom=-1),
-        "window_top_padding" : 27,
-    },
-
-    "thought" : {
-        "window_background" : bubble.thoughtframe,
-    }
-}
-
-define bubble.expand_area = {
-    "bottom_left" : (0, 0, 0, 22),
-    "bottom_right" : (0, 0, 0, 22),
-    "top_left" : (0, 22, 0, 0),
-    "top_right" : (0, 22, 0, 0),
-    "thought" : (0, 0, 0, 0),
-}
-
-
-
-################################################################################
-## Mobile Variants
-################################################################################
-
-style pref_vbox:
-    variant "medium"
-    xsize 675
-
-## Since a mouse may not be present, we replace the quick menu with a version
-## that uses fewer and bigger buttons that are easier to touch.
-screen quick_menu():
-    variant "touch"
-
-    zorder 100
-
-    if quick_menu:
-
-        hbox:
-            style "quick_menu"
-            style_prefix "quick"
-
-            textbutton _("Back") action Rollback()
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Menu") action ShowMenu()
-
-
-style window:
-    variant "small"
-    background "gui/phone/textbox.png"
-
-style radio_button:
-    variant "small"
-    foreground "gui/phone/button/radio_[prefix_]foreground.png"
-
-style check_button:
-    variant "small"
-    foreground "gui/phone/button/check_[prefix_]foreground.png"
-
-style nvl_window:
-    variant "small"
-    background "gui/phone/nvl.png"
-
-style main_menu_frame:
-    variant "small"
-    background "gui/phone/overlay/main_menu.png"
-
-style game_menu_outer_frame:
-    variant "small"
-    background "gui/phone/overlay/game_menu.png"
-
-style game_menu_navigation_frame:
-    variant "small"
-    xsize 510
-
-style game_menu_content_frame:
-    variant "small"
-    top_margin 0
-
-style game_menu_viewport:
-    variant "small"
-    xsize 1305
-
-style pref_vbox:
-    variant "small"
-    xsize 600
-
-style bar:
-    variant "small"
-    ysize gui.bar_size
-    left_bar Frame("gui/phone/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
-    right_bar Frame("gui/phone/bar/right.png", gui.bar_borders, tile=gui.bar_tile)
-
-style vbar:
-    variant "small"
-    xsize gui.bar_size
-    top_bar Frame("gui/phone/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
-    bottom_bar Frame("gui/phone/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
-
-style scrollbar:
-    variant "small"
-    ysize gui.scrollbar_size
-    base_bar Frame("gui/phone/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/phone/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-
-style vscrollbar:
-    variant "small"
-    xsize gui.scrollbar_size
-    base_bar Frame("gui/phone/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/phone/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-
-style slider:
-    variant "small"
-    ysize gui.slider_size
-    base_bar Frame("gui/phone/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/phone/slider/horizontal_[prefix_]thumb.png"
-
-style vslider:
-    variant "small"
-    xsize gui.slider_size
-    base_bar Frame("gui/phone/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/phone/slider/vertical_[prefix_]thumb.png"
-
-style slider_vbox:
-    variant "small"
-    xsize None
-
-style slider_slider:
-    variant "small"
-    xsize 900
+style image_button:
+    activate_sound "audio/button_press.mp3"
+    mouse "magnifier"

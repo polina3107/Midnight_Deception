@@ -4,6 +4,8 @@
 ## them. Lines beginning with a single '#' mark are commented-out code, and you
 ## may want to uncomment them when appropriate.
 
+define config.has_sync = False
+
 ## Basics ######################################################################
 
 ## A human-readable name of the game. This is used to set the default window
@@ -12,6 +14,11 @@
 ## The _() surrounding the string marks it as eligible for translation.
 
 define config.name = _("Midnight Deception")
+
+define config.mouse = {
+    "default": [("gui/cursor.png", 0, 0)],
+    "magnifier": [("gui/cursor_magnifier.png", 8, 8)],
+}
 
 
 ## Determines if the title given above is shown on the main menu screen. Set
@@ -42,7 +49,7 @@ define build.name = "MidnightDeception"
 ## Sounds and music ############################################################
 
 ## These three variables control, among other things, which mixers are shown
-## to the player by default. Setting one of these to False will hide the
+## to the mc by default. Setting one of these to False will hide the
 ## appropriate mixer.
 
 define config.has_sound = True
@@ -58,7 +65,7 @@ define config.has_voice = True
 
 
 ## Uncomment the following line to set an audio file that will be played while
-## the player is at the main menu. This file will continue playing into the
+## the mc is at the main menu. This file will continue playing into the
 ## game, until it is stopped or another file is played.
 
 define config.main_menu_music = "main-menu-theme.mp3"
@@ -119,7 +126,7 @@ define config.window_hide_transition = Dissolve(.2)
 ## Controls the default text speed. The default, 0, is infinite, while any other
 ## number is the number of characters per second to type out.
 
-default preferences.text_cps = 0
+default preferences.text_cps = 40
 
 
 ## The default auto-forward delay. Larger numbers lead to longer waits, with 0

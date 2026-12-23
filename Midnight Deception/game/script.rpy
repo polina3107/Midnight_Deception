@@ -4,7 +4,9 @@ label start:
     scene house with fade
 
     $ letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ- АаБбВвГгҐґДдЕеЄєЖжЗзИиІіЇїЙйКкЛлМмНнОоПпРрСсТтУуФфХхЦцЧчШшЩщЬьЮюЯя'
-    $ player = renpy.input('Як тебе звуть?', length = 12, allow = letters).strip()
+    $ player_name = renpy.input('Як тебе звуть? {size=20}(Введіть ім\'я та натисніть Enter){/size}', length = 12, allow = letters).strip()
+    if not player_name:
+        $ player_name = 'Ліна'
 
     jump arrival
 

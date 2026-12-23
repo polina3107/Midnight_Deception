@@ -25,42 +25,33 @@ define config.check_conflicting_properties = True
 ## The colors of text in the interface.
 
 ## An accent color used throughout the interface to label and highlight text.
-define gui.accent_color = '#0066cc'
+define gui.accent_color = '#8ab4f8'
 
 ## The color used for a text button when it is neither selected nor hovered.
-define gui.idle_color = '#888888'
+define gui.idle_color = '#8fa3c4'
 
 ## The small color is used for small text, which needs to be brighter/darker to
 ## achieve the same effect.
-define gui.idle_small_color = '#aaaaaa'
+define gui.idle_small_color = '#8fa3c4'
 
 ## The color that is used for buttons and bars that are hovered.
-define gui.hover_color = '#66a3e0'
+define gui.hover_color = '#ffffff'
 
 ## The color used for a text button when it is selected but not focused. A
 ## button is selected if it is the current screen or preference value.
 define gui.selected_color = '#ffffff'
 
 ## The color used for a text button when it cannot be selected.
-define gui.insensitive_color = '#8888887f'
+define gui.insensitive_color = '#8fa3c466'
 
 ## Colors used for the portions of bars that are not filled in. These are not
 ## used directly, but are used when re-generating bar image files.
-define gui.muted_color = '#002851'
-define gui.hover_muted_color = '#003d7a'
+define gui.muted_color = '#1b2a47'
+define gui.hover_muted_color = '#2d4470'
 
 ## The colors used for dialogue and menu choice text.
-define gui.text_color = '#ffffff'
-define gui.interface_text_color = '#ffffff'
-
-define gui.accent_color = '#4a90e2'
-
-define gui.idle_color = '#ffffff'
-define gui.hover_color = '#2643e6ff'
-define gui.selected_color = '#ffffff'
-
-define gui.text_color = '#ffffff'
-define gui.interface_text_color = '#ffffff'
+define gui.text_color = '#dfe8f5'
+define gui.interface_text_color = '#dfe8f5'
 
 style navigation_button_text:
     outlines [ (2, "#000b72", 0, 0) ]
@@ -68,34 +59,15 @@ style navigation_button_text:
 
 ## Fonts and Font Sizes ########################################################
 
-## The font used for in-game text.
-# define gui.text_font = "SpecialElite-Regular.ttf"
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = "fonts/Montserrat-Regular.ttf"
+define gui.name_text_font = "fonts/Montserrat-Medium.ttf"
+define gui.interface_text_font = "fonts/Montserrat-Regular.ttf"
 
-## The font used for character names.
-# define gui.name_text_font = "SpecialElite-Regular.ttf"
-define gui.name_text_font = "DejaVuSans.ttf"
-
-## The font used for out-of-game text.
-# define gui.interface_text_font = "chiller.ttf"
-define gui.interface_text_font = "DejaVuSans.ttf"
-
-## The size of normal dialogue text.
-define gui.text_size = 33
-
-## The size of character names.
-define gui.name_text_size = 50
-
-## The size of text in the game's user interface.
-define gui.interface_text_size = 50
-
-## The size of labels in the game's user interface.
+define gui.text_size = 32
+define gui.name_text_size = 40
+define gui.interface_text_size = 38
 define gui.label_text_size = 36
-
-## The size of text on the notify screen.
-define gui.notify_text_size = 50
-
-## The size of the game's title.
+define gui.notify_text_size = 32
 define gui.title_text_size = 75
 
 
@@ -226,7 +198,7 @@ define gui.choice_button_borders = Borders(150, 8, 150, 8)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#888888'
+define gui.choice_button_text_idle_color = '#8fa3c4'
 define gui.choice_button_text_hover_color = "#ffffff"
 define gui.choice_button_text_insensitive_color = '#8888887f'
 
@@ -349,7 +321,7 @@ define gui.unscrollable = "hide"
 
 ## History #####################################################################
 ##
-## The history screen displays dialogue that the player has already dismissed.
+## The history screen displays dialogue that the mc has already dismissed.
 
 ## The number of blocks of dialogue history Ren'Py will keep.
 define config.history_length = 250
@@ -440,56 +412,3 @@ init python:
     def touch():
 
         gui.quick_button_borders = Borders(60, 21, 60, 0)
-
-    ## This changes the size and spacing of various GUI elements to ensure they
-    ## are easily visible on phones.
-    @gui.variant
-    def small():
-
-        ## Font sizes.
-        gui.text_size = 45
-        gui.name_text_size = 54
-        gui.notify_text_size = 38
-        gui.interface_text_size = 45
-        gui.button_text_size = 45
-        gui.label_text_size = 51
-
-        ## Adjust the location of the textbox.
-        gui.textbox_height = 360
-        gui.name_xpos = 120
-        gui.dialogue_xpos = 135
-        gui.dialogue_width = 1650
-
-        ## Change the size and spacing of various things.
-        gui.slider_size = 54
-
-        gui.choice_button_width = 1860
-        gui.choice_button_text_size = 45
-
-        gui.navigation_spacing = 30
-        gui.pref_button_spacing = 15
-
-        gui.history_height = 285
-        gui.history_text_width = 1035
-
-        gui.quick_button_text_size = 30
-
-        ## File button layout.
-        gui.file_slot_cols = 2
-        gui.file_slot_rows = 2
-
-        ## NVL-mode.
-        gui.nvl_height = 255
-
-        gui.nvl_name_width = 458
-        gui.nvl_name_xpos = 488
-
-        gui.nvl_text_width = 1373
-        gui.nvl_text_xpos = 518
-        gui.nvl_text_ypos = 8
-
-        gui.nvl_thought_width = 1860
-        gui.nvl_thought_xpos = 30
-
-        gui.nvl_button_width = 1860
-        gui.nvl_button_xpos = 30

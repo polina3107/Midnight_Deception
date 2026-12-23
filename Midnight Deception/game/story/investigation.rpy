@@ -1,10 +1,14 @@
 ﻿#region investigation
 label investigation:
 
-    stop music fadeout 1
-    play music main_theme
-
     scene guest_room with fade
+
+    if not seen_investigation_hint:
+        $ seen_investigation_hint = True
+        call screen hint_card(
+            "Збирай докази",
+            "Оглядай кімнати й розмовляй із підозрюваними. Усе, що здається важливим, потрапляє до твого інвентаря. Коли збереш достатньо, відкрий дошку розслідування."
+        )
 
     jump menu
 
@@ -24,16 +28,4 @@ label menu:
 
         "Відкрити дошку розслідування.":
             jump investigation_board
-#endregion 
-
-#region investigation_kitchen
-#endregion 
-
-#region investigation_balcony
-#endregion 
-
-#region investigation_living_room
-#endregion 
-
-#region investigation_board
 #endregion 
