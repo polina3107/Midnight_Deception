@@ -53,10 +53,6 @@ define gui.hover_muted_color = '#2d4470'
 define gui.text_color = '#dfe8f5'
 define gui.interface_text_color = '#dfe8f5'
 
-style navigation_button_text:
-    outlines [ (2, "#000b72", 0, 0) ]
-    kerning 5
-
 ## Fonts and Font Sizes ########################################################
 
 define gui.text_font = "fonts/Montserrat-Regular.ttf"
@@ -74,7 +70,6 @@ define gui.title_text_size = 75
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-define gui.main_menu_background = "gui/main_menu.png"
 define gui.game_menu_background = "gui/game_menu.png"
 
 

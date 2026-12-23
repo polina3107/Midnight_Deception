@@ -38,22 +38,6 @@ style label_text is gui_text:
 style prompt_text is gui_text:
     properties gui.text_properties("prompt")
 
-
-style bar:
-    ysize gui.bar_size
-    left_bar Frame("gui/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
-    right_bar Frame("gui/bar/right.png", gui.bar_borders, tile=gui.bar_tile)
-
-style vbar:
-    xsize gui.bar_size
-    top_bar Frame("gui/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
-    bottom_bar Frame("gui/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
-
-style scrollbar:
-    ysize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-
 style vscrollbar:
     xsize 14
     base_bar Solid("#1b2a47")
@@ -65,12 +49,6 @@ style slider:
     right_bar Solid("#1b2a47")
     hover_left_bar Solid("#a9c8fb")
     thumb Solid("#ffffff", xysize=(10, 24))
-
-style vslider:
-    xsize gui.slider_size
-    base_bar Frame("gui/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/vertical_[prefix_]thumb.png"
-
 
 style frame:
     padding gui.frame_borders.padding
@@ -276,36 +254,6 @@ style quick_button_text:
     properties gui.text_properties("quick_button")
     size 25
 
-
-style main_menu_frame is empty
-style main_menu_vbox is vbox
-style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-style main_menu_version is main_menu_text
-
-style main_menu_frame:
-    xsize 420
-    yfill True
-
-    background "gui/overlay/main_menu.png"
-
-style main_menu_vbox:
-    xalign 1.0
-    xoffset -30
-    xmaximum 1200
-    yalign 1.0
-    yoffset -30
-
-style main_menu_text:
-    properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    properties gui.text_properties("title")
-
-style main_menu_version:
-    properties gui.text_properties("version")
-
-
 ## Game Menu screen ############################################################
 ##
 ## This lays out the basic common structure of a game menu screen. It's called
@@ -400,8 +348,6 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
-
 style game_menu_navigation_frame:
     xsize 420
     yfill True
@@ -441,37 +387,6 @@ style return_button:
 ##
 ## There's nothing special about this screen, and hence it also serves as an
 ## example of how to make a custom screen.
-
-screen about():
-
-    tag menu
-
-    ## This use statement includes the game_menu screen inside this one. The
-    ## vbox child is then included inside the viewport inside the game_menu
-    ## screen.
-    use game_menu(_("Про гру"), scroll="viewport"):
-
-        style_prefix "about"
-
-        vbox:
-
-            label "[config.name!t]"
-            text _("Версія [config.version!t]\n")
-
-            ## gui.about is usually set in options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Створено на {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
-
-
-style about_label is gui_label
-style about_label_text is gui_label_text
-style about_text is gui_text
-
-style about_label_text:
-    size gui.label_text_size
-
 
 ## Load and Save screens #######################################################
 ##
@@ -576,16 +491,6 @@ screen file_slots(title):
                     textbutton _(">") action FilePageNext()
                     key "save_page_next" action FilePageNext()
 
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("Вивантажити синхронізацію"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("Завантажити синхронізацію"):
-                            action DownloadSync()
-                            xalign 0.5
-
 
 style page_label is gui_label
 style page_label_text is gui_label_text
@@ -673,15 +578,6 @@ screen preferences():
                     label _("Гучність звуків")
                     hbox:
                         bar value Preference("sound volume")
-                        if config.sample_sound:
-                            textbutton _("Тест") action Play("sound", config.sample_sound)
-
-                if config.has_voice:
-                    label _("Гучність голосу")
-                    hbox:
-                        bar value Preference("voice volume")
-                        if config.sample_voice:
-                            textbutton _("Тест") action Play("voice", config.sample_voice)
 
                 if config.has_music or config.has_sound or config.has_voice:
                     null height 20
@@ -700,11 +596,8 @@ style radio_button is gui_button
 style radio_button_text is gui_button_text
 style radio_vbox is pref_vbox
 
-style check_label is pref_label
-style check_label_text is pref_label_text
 style check_button is gui_button
 style check_button_text is gui_button_text
-style check_vbox is pref_vbox
 
 style slider_label is pref_label
 style slider_label_text is pref_label_text
@@ -735,9 +628,6 @@ style radio_button:
 
 style radio_button_text:
     properties gui.text_properties("radio_button")
-
-style check_vbox:
-    spacing gui.pref_button_spacing
 
 style check_button:
     properties gui.button_properties("check_button")

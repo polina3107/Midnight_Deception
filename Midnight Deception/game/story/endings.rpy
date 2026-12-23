@@ -1,5 +1,4 @@
-﻿#region after 2 mini-games
-label endings(character):
+﻿label endings(character):
 
     stop music fadeout 1
     play music main_theme

@@ -68,17 +68,10 @@ default ann_words_sophie = False
 default miles_words_sophie = False
 default sophie_words_victor = False
 
-default ann_evidence = []
-default sophie_evidence = []
-default victor_evidence = []
-default miles_evidence = []
-
 define fast_fade = Fade(0.2, 0.0, 0.2, color="#000")
 
 init python: 
     g = Gallery()
-
-    g.locked_button = "images/bg/gallery/locked.png"
 
     g.button("ending1")
     g.condition("persistent.ending1")
@@ -103,5 +96,3 @@ init python:
     g.button("ending6")
     g.condition("persistent.ending6")
     g.image("images/bg/guest_room.png")
-
-    g.locked_button = Transform("images/bg/gallery/locked.png", size=(400, 225))

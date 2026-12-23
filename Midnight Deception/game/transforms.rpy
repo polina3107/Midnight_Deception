@@ -14,11 +14,6 @@
         yalign 1.0
         anchor (0.5, 1.0)
 
-    transform center3:
-        xalign 0.4
-        yalign 1.0
-        anchor (0.5, 1.0)
-
     transform right3:
         xalign 0.75
         yalign 1.0
@@ -31,16 +26,6 @@
 
     transform right4:
         xalign 0.9
-        yalign 1.0
-        anchor (0.5, 1.0)
-        
-    transform left5:
-        xalign 0.05
-        yalign 1.0
-        anchor (0.5, 1.0)
-
-    transform right5:
-        xalign 0.95
         yalign 1.0
         anchor (0.5, 1.0)
 
@@ -68,30 +53,6 @@
         linear 0.08 alpha 1.0 zoom 1.0
         linear 0.12 zoom 1.1
         linear 0.12 zoom 1.0
-
-    transform tooltip_fade:
-        alpha 0.0
-        linear 0.3 alpha 1.0
-
-    transform penalty_pop:
-        alpha 0.0
-        yoffset 15
-        zoom 1.3
-
-        linear 0.12 alpha 1.0 yoffset 0 zoom 1.0
-        pause 0.15
-        linear 0.35 alpha 0.0 yoffset -25
-
-    transform mistake_pop:
-        alpha 0.0
-        yoffset 20
-        zoom 1.15
-        linear 0.15 alpha 1.0 yoffset 0 zoom 1.0
-        linear 0.3 alpha 0.0 yoffset -20
-
-    transform emotion_change:
-        yoffset -10
-        linear 0.08 yoffset 0
 
 transform sophie_size:
     zoom 0.6

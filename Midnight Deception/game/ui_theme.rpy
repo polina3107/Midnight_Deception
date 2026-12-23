@@ -19,9 +19,7 @@ screen navigation():
         textbutton _("Налаштування") action ShowMenu("preferences")
         textbutton _("Галерея") action ShowMenu("gallery")
 
-        if _in_replay:
-            textbutton _("Завершити повтор") action EndReplay(confirm=True)
-        elif not main_menu:
+        if not main_menu:
             textbutton _("Головне меню") action MainMenu()
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
@@ -61,19 +59,6 @@ screen main_menu():
         outlines [(5, "#06102a", 0, 0)]
 
     use navigation
-
-
-style mm_button is button:
-    xalign 1.0
-    padding (0, 6, 0, 6)
-
-style mm_button_text is button_text:
-    size 52
-    kerning 3
-    outlines []
-    idle_color "#8fa3c4"
-    hover_color "#ffffff"
-
 
 ## Галерея
 
@@ -128,43 +113,9 @@ screen gallery():
                             style "slot_time_text"
 
 
-style gallery_caption is gui_text:
-    xalign 0.5
-    size 34
-    kerning 2
-    color "#8fa3c4"
-
 init python:
 
     GALLERY_LOCKED = "images/bg/gallery/locked.png"
-
-    def gallery_frame(w=400, h=225, b=3, c="#8ab4f8"):
-        return Fixed(
-            Solid(c + "22", xysize=(w, h)),
-            Solid(c, xsize=w, ysize=b),
-            Solid(c, xsize=w, ysize=b, yalign=1.0),
-            Solid(c, xsize=b, ysize=h),
-            Solid(c, xsize=b, ysize=h, xalign=1.0),
-            xysize=(w, h)
-        )
-
-    def gallery_thumb(thumb, hover=False):
-        w, h, b = 400, 225, 3
-        c = "#8ab4f8"
-        img = Transform(thumb, size=(w, h))
-
-        if not hover:
-            return img
-
-        return Fixed(
-            img,
-            Solid("#8ab4f822", xysize=(w, h)),
-            Solid(c, xsize=w, ysize=b),
-            Solid(c, xsize=w, ysize=b, yalign=1.0),
-            Solid(c, xsize=b, ysize=h),
-            Solid(c, xsize=b, ysize=h, xalign=1.0),
-            xysize=(w, h)
-        )
 
 style explore_back_button is choice_button:
     xalign 0.5
